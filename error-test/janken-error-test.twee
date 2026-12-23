@@ -1,0 +1,58 @@
+:: StoryTitle
+Janken Error Test
+
+
+:: StoryInit
+<<set $wins to 0>>
+
+
+:: Janken Widgets [widget]
+/* Deliberately broken test widget.
+   The tie check compares the player's throw with itself instead of with the CPU's
+   throw, so it is always true and <<janken>> keeps calling itself. SugarCube wraps
+   each level in "<<janken>>: error within widget code (...)" until the stack runs
+   out, which gives the nested error wall. */
+<<widget "janken">>\
+<<set _cpu to either("rock", "paper", "scissors")>>\
+<<if _args[0] is _args[0]>>\
+It's a tie! Throw again...
+<<janken _args[0]>>\
+<<elseif (_args[0] is "rock" and _cpu is "scissors") or (_args[0] is "paper" and _cpu is "rock") or (_args[0] is "scissors" and _cpu is "paper")>>\
+<<set $wins++>>\
+You throw _args[0], Daichi throws _cpu. You win!
+<<else>>\
+You throw _args[0], Daichi throws _cpu. Daichi wins.
+<</if>>\
+<</widget>>
+
+
+:: Start
+Callous Daichi meets you on a rowboat between both your vessels. He stands with arms crossed as some Soul Treasure propels the vessel toward you.
+
+"You're going to regret this." He says as you approach. "The Will of the Heavens has always favored the Callous Clan."
+
+"They all say that, until they lose." You shoot back. "Ready?"
+
+"I was born ready." Daichi responds.
+
+[[Throw rock|Janken Rock]]
+[[Throw paper|Janken Paper]]
+[[Throw scissors|Janken Scissors]]
+
+
+:: Janken Rock
+<<janken "rock">>
+
+[[Back|Start]]
+
+
+:: Janken Paper
+<<janken "paper">>
+
+[[Back|Start]]
+
+
+:: Janken Scissors
+<<janken "scissors">>
+
+[[Back|Start]]

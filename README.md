@@ -1,20 +1,40 @@
-# Aurillian Studio 1.4.0
+# Aurillian Studio 1.5.0
 
 Aurillian Studio is an offline Windows editor, playtester and HTML compiler for single-file Aurillian stories written in Twee. It ships with a separate copy of Gestation, its test passages, the Aurillian framework and the SugarCube 2 story format.
 
 ## Download
 
-Get **Aurillian-Studio-1.4-win64.zip** from the [latest release](https://github.com/manomarsqq/Aurilian-Studio/releases/latest).
+Get **Aurillian-Studio-1.5-win64.zip** from the [latest release](https://github.com/manomarsqq/Aurilian-Studio/releases/latest).
 
 ## First run
 
 Extract the entire Windows x64 ZIP into a folder you can write to and open **Aurillian Studio.exe**. Keep the executable together with its supporting files. Studio stores settings in your Windows user profile.
 
-On the original PC you can also use **Aurillian Studio 1.4.lnk** in the project folder. The installed executable lives in `%LOCALAPPDATA%\Aurillian Studio\1.4.0\Aurillian Studio.exe`. The older shortcuts still work.
+Upgrading from an earlier version keeps your recent files, bookmarks, themes and test presets. You can keep an older version's folder alongside the new one.
 
 ## What changed
 
 On your first launch of a new version, Studio opens the [changelog](docs/changelog.png). Select a version to see what changed since the preceding release. When upgrading across several releases, look for the **New** markers. Choose **Close**, press Escape or open Game systems to dismiss the changelog for this version. Click **Aurillian Studio** at the top left to open the history again. This preference follows your Windows profile across projects.
+
+## Catch endless loops
+
+Studio warns when a story would loop forever, before you play it. The warning count at the bottom right includes:
+
+- a widget that calls itself with nothing to stop it, such as a call outside any `<<if>>` or inside an `<<if>>` that is always true;
+- widgets that call each other in a loop;
+- a passage that `<<include>>`s itself, directly or through other passages.
+
+Select the warning count to see where the loop is, with the passage and line, and how to fix it. A self-call inside an `<<if>>` whose condition never changes gets a **Possible infinite recursion** warning. Recursion that stops on its own, like a countdown or a call behind a link, gets no warning.
+
+When a scene does run into a loop, SugarCube's nested `error within widget code` message becomes one readable warning in **Build & preview**, with the same explanation. Long error boxes stay inside the story column.
+
+To try it, open `error-test/janken-error-test.twee` from this repository and choose **Throw rock**.
+
+## Import variables from StoryInit
+
+Open **Project → Character sheet** or **Game systems** and choose **Import from StoryInit**. Studio lists the plain numbers, yes/no values and text that StoryInit sets, including passages it `<<include>>`s. Values set directly in StoryInit start ticked. Included passages are grouped and start unticked. Use the filter to find a variable.
+
+Choose **Import** to add the selection as fields, then review them and save. Imported fields are hidden and have no limits, so the game plays the same until you change them. Studio guesses each category from the value and name, for example `$taylorTrust` as a Relationship and `$hasPhone` as a Flag. Values that are computed, conditional or complex are left out.
 
 ## Game Systems Designer
 
