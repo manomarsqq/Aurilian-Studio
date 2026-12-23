@@ -1,0 +1,14 @@
+# Packaged Electron build: ship it as a zip on GitHub Releases, not in git
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+*.asar
+*.zip
+*.lnk
+LICENSES.chromium.html
+version
+vk_swiftshader_icd.json
+locales/
+resources/
