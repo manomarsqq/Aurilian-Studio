@@ -1,10 +1,10 @@
-# Aurillian Studio 1.5.0
+# Aurillian Studio 1.5.1
 
 Aurillian Studio is an offline Windows editor, playtester and HTML compiler for single-file Aurillian stories written in Twee. It ships with a separate copy of Gestation, its test passages, the Aurillian framework and the SugarCube 2 story format.
 
 ## Download
 
-Get **Aurillian-Studio-1.5-win64.zip** from the [latest release](https://github.com/manomarsqq/Aurilian-Studio/releases/latest).
+Get **Aurillian-Studio-1.5.1-win64.zip** from the [latest release](https://github.com/manomarsqq/Aurilian-Studio/releases/latest).
 
 ## First run
 
@@ -16,7 +16,13 @@ Upgrading from an earlier version keeps your recent files, bookmarks, themes and
 
 On your first launch of a new version, Studio opens the [changelog](docs/changelog.png). Select a version to see what changed since the preceding release. When upgrading across several releases, look for the **New** markers. Choose **Close**, press Escape or open Game systems to dismiss the changelog for this version. Click **Aurillian Studio** at the top left to open the history again. This preference follows your Windows profile across projects.
 
+## Import an existing game
+
+Choose **Import** in the passage sidebar or press **Ctrl+I**. Pick the game folder, the main Twee file, or a published HTML file if that is all you have. Review the opening passage, framework, warnings and media, then create the copy. Your original files stay where they are.
+
 ## Catch endless loops
+
+[Loop warning and preview error](docs/loop-check.png)
 
 Studio warns when a story would loop forever, before you play it. The warning count at the bottom right includes:
 
@@ -28,9 +34,13 @@ Select the warning count to see where the loop is, with the passage and line, an
 
 When a scene does run into a loop, SugarCube's nested `error within widget code` message becomes one readable warning in **Build & preview**, with the same explanation. Long error boxes stay inside the story column.
 
+You can keep editing and saving while a warning is open. Studio only refuses a save that adds a passage certain to include itself.
+
 To try it, open `error-test/janken-error-test.twee` from this repository and choose **Throw rock**.
 
 ## Import variables from StoryInit
+
+[Import from StoryInit](docs/storyinit-import.png)
 
 Open **Project → Character sheet** or **Game systems** and choose **Import from StoryInit**. Studio lists the plain numbers, yes/no values and text that StoryInit sets, including passages it `<<include>>`s. Values set directly in StoryInit start ticked. Included passages are grouped and start unticked. Use the filter to find a variable.
 
@@ -177,6 +187,12 @@ Studio recognizes literal Aurillian `<<var>>` commands on complete lines at the 
 
 The editor handles final standalone choice blocks and simple final page buttons. It handles multiple comparisons joined by all or any. More complex expressions stay under **Keep original conditions**. Dynamic redirects, embedded navigation, HTML, outcomes and advanced macros may appear as source text. Review generated Twee before changing those sections. Existing passage names and tags stay fixed. Special setup passages, scripts, styles, test content and framework definitions remain outside the passage editor.
 
+### Choices that live in the scene text
+
+[Choices in the scene text](docs/choices-in-text.png)
+
+Some choices cannot be edited as forms. Examples are choices inside an `<<if>>`, choices with a variable destination such as `-> $return`, and choices that come from an included passage. The Choices panel counts them and lists them under **In the scene text**. Select one to jump to its line in **Source**. Choices from another passage name that passage. All of them stay exactly as written unless you change the source.
+
 ### Backups and recovery
 
 Before replacing a changed file, Studio keeps the previous version in **.aurillian-backups** beside your story. Choose **Project → Backups** and select a revision by time. Review which passage bodies, tags or metadata changed, then choose **Recover a copy** and a new `.twee` filename beside the original. Studio opens the copy with your current theme, presets and bookmarks. The comparison ignores passage order and line endings. Backups contain the main story file only. If a damaged story cannot open, manually copy a timestamped backup to a new `.twee` file in the original directory and open that copy. If an external edit conflicts with your draft, copy the **Twee** tab to a separate file before closing the editor and reloading. Unsaved drafts exist only in the open editor.
@@ -207,7 +223,7 @@ The map reads Aurillian page and choice macros, option redirects, inline include
 
 Studio captures story variables at passage boundaries. It supports booleans, finite numbers and text up to 4,096 characters, with up to 4,096 variables and a combined limit of 262,144 characters. Complex values are read-only. Temporary variables, history, random state and changes made after rendering are outside the snapshot. A preset is a test setup and cannot replace a game save.
 
-Presets, recent files and bookmarks stay in `%APPDATA%\Aurillian Studio\library-14.json`, keyed by project path. Version 1.4 copies the previous library on first use, maps the bundled sample to its new location and shares the theme collection. Moving a story changes its path. Test data never goes into the Twee file or HTML export.
+Presets, recent files and bookmarks stay in `%APPDATA%\Aurillian Studio\library-15.json`, keyed by project path. Version 1.5 copies the previous library on first use, maps the bundled sample to its new location and shares the theme collection. Moving a story changes its path. Test data never goes into the Twee file or HTML export.
 
 ## Try the theme editor
 

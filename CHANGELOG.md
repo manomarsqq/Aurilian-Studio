@@ -2,6 +2,15 @@
 
 The same history Studio shows when you click **Aurillian Studio** at the top left.
 
+## 1.5.1: Import and story checks
+
+- **Import an existing game.** Choose Import in the passage sidebar or press Ctrl+I. Bring in a game folder or a main Twee file, or rebuild an editable project from a published HTML file. Your original files stay where they are.
+- **See every choice.** The passage editor now counts and lists choices that live in the scene text, such as ones inside conditions or with a variable destination. Before, it could show 0. Click one to find it in Source.
+- **Save with a loop warning open.** An endless-loop warning no longer blocks unrelated edits above it. Studio only refuses a save that adds a passage certain to include itself.
+- **Clearer StoryInit import.** The dialog now counts every value it skipped.
+
+Studio’s own history lists Import under 1.5.0, because a separate build with that number had it first.
+
 ## 1.5.0: Story checks
 
 - **Catch endless loops.** Studio warns before you play when a widget calls itself, widgets call each other in a loop, or a passage includes itself. Each warning names the line and suggests fixes.
